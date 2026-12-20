@@ -141,50 +141,90 @@
         text-transform: uppercase;
     }
     /* =====================================
-       ABOUT / INTRODUCTION
-    ===================================== */
-    #work {
-        background: var(--black);
-        color: var(--white);
-        padding: 8rem 0;
+    /* =====================================
+   ABOUT / INTRODUCTION
+===================================== */
+
+#work {
+    position: relative;
+
+    background-color: var(--black);
+
+    background-image:
+
+        url("images/photography/KWarnock_Portfolio_1.jpg");
+
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+
+    color: var(--white);
+    padding: 8rem 0;
+}
+
+#work h2,
+#work h3 {
+    color: var(--white);
+}
+
+#work .eyebrow,
+#work .section-number {
+    color: #70a5ff;
+}
+
+/* Introduction text box */
+
+#work .intro-description {
+    max-width: 900px;
+    font-size: 1.4rem;
+    line-height: 1.65;
+    margin: 3rem 0 5rem;
+
+    background: rgba(0,0,0,0.65);
+    padding: 25px;
+}
+
+/* Expertise grid */
+
+#work .expertise-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    border-top: 1px solid rgba(255,255,255,0.3);
+}
+
+#work .expertise-item {
+    padding: 2rem;
+    background: rgba(0,0,0,0.65);
+    border-right: 1px solid rgba(255,255,255,0.2);
+}
+
+#work .expertise-item:last-child {
+    border-right: none;
+}
+
+#work .expertise-item p {
+    color: #cccccc;
+    font-size: 0.95rem;
+}
+
+#work .expertise-item .icon {
+    font-size: 2rem;
+    color: #70a5ff;
+    margin-bottom: 2rem;
+}
+
+/* Responsive */
+
+@media screen and (max-width: 980px) {
+    #work .expertise-grid {
+        grid-template-columns: 1fr;
     }
-    #work h2, #work h3 {
-        color: var(--white);
-    }
-    #work .eyebrow,
-    #work .section-number {
-        color: #70a5ff;
-    }
-    #work .intro-description {
-        max-width: 900px;
-        font-size: 1.4rem;
-        line-height: 1.65;
-        margin: 3rem 0 5rem;
-    }
-    .expertise-grid {
-        display: grid;
-        grid-template-columns: repeat(3, 1fr);
-        border-top: 1px solid #444;
-    }
-    .expertise-item {
-        padding: 2rem 2rem 2rem 0;
-        border-right: 1px solid #444;
-    }
-    .expertise-item:not(:first-child) {
-        padding-left: 2rem;
-    }
-    .expertise-item:last-child {
+
+    #work .expertise-item {
         border-right: none;
+        border-bottom: 1px solid rgba(255,255,255,0.2);
     }
-    .expertise-item p {
-        color: #aaaaaa;
-        font-size: 0.95rem;
-    }
-    .expertise-item .icon {
-        font-size: 2rem;
-        color: #70a5ff;
-        margin-bottom: 2rem;
-    }
+}
     /* =====================================
        SELECTED PROJECTS
     ===================================== */
@@ -334,6 +374,80 @@
     opacity: 0.75;
 }
     /* =====================================
+   PHOTOGRAPHY CATEGORY GRID
+===================================== */
+
+.photo-category-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 35px 15px;
+    margin-top: 4rem;
+}
+
+.photo-category {
+    display: block;
+    text-decoration: none;
+    color: var(--black);
+}
+
+.photo-category img {
+    display: block;
+    width: 100%;
+    aspect-ratio: 3 / 2;
+    object-fit: cover;
+    transition: opacity 0.3s ease;
+}
+
+.photo-category h3 {
+    font-size: 1.3rem;
+    margin: 15px 0 0;
+    letter-spacing: -0.03em;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.photo-category h3 span {
+    font-size: 1rem;
+    transition: transform 0.2s ease;
+}
+
+.photo-category:hover img {
+    opacity: 0.75;
+}
+
+.photo-category:hover h3 span {
+    transform: translate(4px, -4px);
+}
+
+.photo-category:hover h3 {
+    color: var(--accent);
+}
+
+/* Mobile: two columns */
+@media (max-width: 736px) {
+    .photo-category-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 25px 10px;
+    }
+
+    .photo-category h3 {
+        font-size: 1.1rem;
+    }
+}
+/* MOBILE */
+
+@media screen and (max-width: 736px) {
+    .photo-category-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 20px 10px;
+    }
+
+    .photo-category h3 {
+        font-size: 1.1rem;
+    }
+}
+    /* =====================================
        CONTACT
     ===================================== */
     #contact {
@@ -454,11 +568,11 @@
 <!-- NAVIGATION -->
 <nav id="nav">
     <ul class="container">
-        <li><a href="#top">01 Intro</a></li>
+        <li><a href="#top">01 About</a></li>
         <li><a href="#projects">02 Projects</a></li>
         <li><a href="#reel">03 Reel</a></li>
-        <li><a href="#portfolio">04 Motion</a></li>
-        <li><a href="#photography">05 Photo</a></li>
+        <li><a href="#portfolio">04 Motion graphics</a></li>
+        <li><a href="#photography">05 Photography</a></li>
         <li><a href="#contact">06 Contact</a></li>
     </ul>
 </nav>
@@ -488,18 +602,15 @@
     </div>
 </article>
 <!-- 02 ABOUT -->
-<article id="work">
+<article id="work" class="about-image-section">
     <div class="container">
-        <span class="section-number">01 / THE PERSON</span>
-        <div class="eyebrow">A little about what I do</div>
-        <h2>Ideas into<br>experiences.</h2>
+        <span class="section-number">01 / About</span>
+        <div class="eyebrow"></div>
+        <h2>Capturing,<br>communicating</h2>
         <p class="intro-description">
             I'm a multimedia producer and communications professional
-            with over a decade of experience working across international
-            organizations, creative teams and digital platforms.
-            I combine strategic thinking with hands-on creative production,
-            bringing ideas to life through visual storytelling, design,
-            photography, film and motion graphics.
+            with over a decade in international
+            organizations, creative teams and digital platforms working on-site, in the studio, and the field.
         </p>
         <div class="expertise-grid">
             <div class="expertise-item">
@@ -538,16 +649,16 @@
         <div class="project-list">
             <div class="project-item">
                 <div class="project-type">UNODC / 2026</div>
-                <h3>Global Fraud Summit</h3>
+                <h3>Event Production</h3>
                 <div>
                     <p class="project-description">
-                        Multimedia production and communications for a
-                        major international summit in Vienna.
+                        Multimedia production and communications for
+                        major international summits in Vienna.
                     </p>
                     <a class="case-study-link"
                        href="assets/documents/global-fraud-summit.pdf"
                        target="_blank">
-                        View Case Study ↗
+                        View Case Studies ↗
                     </a>
                 </div>
             </div>
@@ -621,7 +732,7 @@
     <div class="container">
         <span class="section-number">04 / MOTION GRAPHICS</span>
         <div class="eyebrow">Selected animations and digital content</div>
-        <h2>Movement<br>matters.</h2>
+        <h2>Motion<br>graphics</h2>
         <p>
             A selection of motion graphics created for the
             UNODC UNTOC Review Mechanism.
@@ -657,49 +768,61 @@
 <!-- 06 PHOTOGRAPHY -->
 <article id="photography">
     <div class="container">
+
         <span class="section-number">05 / PHOTOGRAPHY</span>
         <div class="eyebrow">Through the lens</div>
-        <h2>Still<br>moments.</h2>
-        <p>
-            Twelve selected photographs.
-        </p>
-        <div class="photo-grid">
-            <a href="images/photography/KWarnock_Portfolio_1.jpg" target="_blank">
-    <img src="images/photography/KWarnock_Portfolio_1.jpg" alt="Photography sample 1" loading="lazy">
-</a>
-<a href="images/photography/KWarnock_Portfolio_2.jpg" target="_blank">
-    <img src="images/photography/KWarnock_Portfolio_2.jpg" alt="Photography sample 2" loading="lazy">
-</a>
-<a href="images/photography/KWarnock_Portfolio_3.jpg" target="_blank">
-    <img src="images/photography/KWarnock_Portfolio_3.jpg" alt="Photography sample 3" loading="lazy">
-</a>
-<a href="images/photography/KWarnock_Portfolio_4.jpg" target="_blank">
-    <img src="images/photography/KWarnock_Portfolio_4.jpg" alt="Photography sample 4" loading="lazy">
-</a>
-<a href="images/photography/KWarnock_Portfolio_5.jpg" target="_blank">
-    <img src="images/photography/KWarnock_Portfolio_5.jpg" alt="Photography sample 5" loading="lazy">
-</a>
-<a href="images/photography/KWarnock_Portfolio_6.jpg" target="_blank">
-    <img src="images/photography/KWarnock_Portfolio_6.jpg" alt="Photography sample 6" loading="lazy">
-</a>
-<a href="images/photography/KWarnock_Portfolio_7.jpg" target="_blank">
-    <img src="images/photography/KWarnock_Portfolio_7.jpg" alt="Photography sample 7" loading="lazy">
-</a>
-<a href="images/photography/KWarnock_Portfolio_8.jpg" target="_blank">
-    <img src="images/photography/KWarnock_Portfolio_8.jpg" alt="Photography sample 8" loading="lazy">
-</a>
-<a href="images/photography/KWarnock_Portfolio_9.jpg" target="_blank">
-    <img src="images/photography/KWarnock_Portfolio_9.jpg" alt="Photography sample 9" loading="lazy">
-</a>
-<a href="images/photography/KWarnock_Portfolio_10.jpg" target="_blank">
-    <img src="images/photography/KWarnock_Portfolio_10.jpg" alt="Photography sample 10" loading="lazy">
-</a>
-<a href="images/photography/KWarnock_Portfolio_11.jpg" target="_blank">
-    <img src="images/photography/KWarnock_Portfolio_11.jpg" alt="Photography sample 11" loading="lazy">
-</a>
-<a href="images/photography/KWarnock_Portfolio_12.jpg" target="_blank">
-    <img src="images/photography/KWarnock_Portfolio_12.jpg" alt="Photography sample 12" loading="lazy">
-</a>
+        <h2>Selected<br>photography</h2>
+
+        <div class="photo-category-grid">
+
+            <!-- EVENTS -->
+            <a href="pages/events.html" class="photo-category">
+                <img src="images/photography/KWarnock_Portfolio_1.jpg"
+                     alt="Event photography"
+                     loading="lazy">
+                <h3>Events <span>↗</span></h3>
+            </a>
+
+            <!-- WEDDINGS -->
+            <a href="pages/weddings.html" class="photo-category">
+                <img src="images/photography/KWarnock_Portfolio_2.jpg"
+                     alt="Wedding photography"
+                     loading="lazy">
+                <h3>Weddings <span>↗</span></h3>
+            </a>
+
+            <!-- PORTRAITS -->
+            <a href="pages/portraits.html" class="photo-category">
+                <img src="images/photography/KWarnock_Portfolio_3.jpg"
+                     alt="Portrait photography"
+                     loading="lazy">
+                <h3>Portraits <span>↗</span></h3>
+            </a>
+
+            <!-- IN THE FIELD -->
+            <a href="pages/field.html" class="photo-category">
+                <img src="images/photography/KWarnock_Portfolio_4.jpg"
+                     alt="Documentary and field photography"
+                     loading="lazy">
+                <h3>In the Field <span>↗</span></h3>
+            </a>
+
+            <!-- FEATURES -->
+            <a href="pages/features.html" class="photo-category">
+                <img src="images/photography/KWarnock_Portfolio_5.jpg"
+                     alt="Editorial feature photography"
+                     loading="lazy">
+                <h3>Features <span>↗</span></h3>
+            </a>
+
+            <!-- TRAVEL -->
+            <a href="pages/travel.html" class="photo-category">
+                <img src="images/photography/KWarnock_Portfolio_6.jpg"
+                     alt="Travel photography"
+                     loading="lazy">
+                <h3>Travel <span>↗</span></h3>
+            </a>
+
         </div>
     </div>
 </article>
