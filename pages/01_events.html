@@ -1,5 +1,131 @@
-<!DOCTYPE HTML>
+<!DOCTYPE html>
 <html lang="en">
-        /* ===================================== Portfolio page - events ===================================== */
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Events — Kaleb Warnock</title>
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+body {
+    background: #000;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    font-family: Arial, sans-serif;
+}
+/* IMAGE CONTAINER */
+.gallery {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    max-width: 90vw;
+    max-height: 90vh;
+}
+.gallery img {
+    display: block;
+    max-width: 90vw;
+    max-height: 90vh;
+    width: auto;
+    height: auto;
+    object-fit: contain;
+}
+.arrow {
+position: absolute;
+top: -35px;
+z-index: 10;
+background: none;
+border: none;
+color: white;
+font-family: Arial, sans-serif;
+font-size: 75px;
+font-weight: 900;
+line-height: 0.8;
+cursor: pointer;
+transition: all 0.2s ease;
+-webkit-text-stroke: 1.5px white;
+}
 
-        
+.arrow.prev {
+left: -40px;
+}
+
+.arrow.next {
+right: -40px;
+}
+
+.arrow:hover {
+opacity: 0.7;
+}
+
+.arrow.next:hover {
+transform: translateX(6px);
+}
+
+.arrow.prev:hover {
+transform: translateX(-6px);
+}
+/* MOBILE */
+@media (max-width: 600px) {
+    .gallery {
+        max-width: 88vw;
+    }
+    .gallery img {
+        max-width: 88vw;
+        max-height: 85vh;
+    }
+    .arrow {
+        font-size: 45px;
+        top: -20px;
+    }
+    .arrow.prev {
+        left: -20px;
+    }
+    .arrow.next {
+        right: -20px;
+    }
+}
+</style>
+</head>
+<body>
+<div class="gallery">
+<button class="arrow prev" onclick="changeImage(-1)">❮</button>
+
+    <img id="portfolioImage" src="../images/photography/events/KWarnock_Portfolio_1.jpg" alt="Portfolio image">
+
+<button class="arrow next" onclick="changeImage(1)">❯</button>
+
+</div>
+<script>
+const images = [
+    "../images/photography/events/KWarnock_Portfolio_1.jpg"
+];
+let currentImage = 0;
+function changeImage(direction) {
+    currentImage += direction;
+    if (currentImage >= images.length) {
+        currentImage = 0;
+    }
+    if (currentImage < 0) {
+        currentImage = images.length - 1;
+    }
+    document.getElementById("portfolioImage").src = images[currentImage];
+}
+// Keyboard navigation
+document.addEventListener("keydown", function(event) {
+    if (event.key === "ArrowRight") {
+        changeImage(1);
+    }
+    if (event.key === "ArrowLeft") {
+        changeImage(-1);
+    }
+});
+</script>
+</body>
+</html>
